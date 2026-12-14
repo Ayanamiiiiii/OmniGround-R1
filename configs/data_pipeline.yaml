@@ -1,0 +1,41 @@
+# OmniGround-R1 Data Flywheel Configuration
+# Designed for 1-2x A100 80GB + 100GB SSD storage budget
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  provenance_log: "data/interim/provenance.jsonl"
+  funnel_report: "data/interim/funnel_report.json"
+
+image_standardization:
+  max_long_edge: 1280          # Cap high-res images to keep ViT token & SSD budget controlled
+  min_short_edge: 64           # Reject tiny corrupted icons/thumbnails
+  max_aspect_ratio: 6.0        # Reject extreme banner/strip artifacts
+  jpeg_quality: 90
+
+l1_hygiene:
+  min_laplacian_var: 45.0      # Blur threshold (Laplacian variance)
+  phash_hamming_threshold: 4   # Near-exact duplicate threshold on 64-bit pHash
+  clip_dedup_threshold: 0.96   # Semantic cosine similarity dedup threshold
+
+l2_difficulty_mining:
+  model_name: "Qwen/Qwen3-VL-4B-Instruct"
+  num_rollouts_k: 8            # Pass@8 difficulty estimation
+  temperature: 0.7
+  keep_min_pass_rate: 0.125    # >= 1/8 correct (exclude impossible/noisy labels)
+  keep_max_pass_rate: 0.75     # <= 6/8 correct (exclude trivial samples)
+
+l3_api_synthesis:
+  provider_base_url: "${OPENAI_BASE_URL}"
+  model_name: "qwen-vl-max"
+  budget_cap_cny: 80.0
+  target_cot_samples: 3000
+  target_adversarial_samples: 1500
+  max_concurrency: 8
+
+l4_packaging:
+  general_replay_ratio: 0.20   # 20% general multimodal replay to prevent catastrophic forgetting
+  sft_target_size: 3750        # 3000 curated CoT + 750 general replay
+  rl_target_size: 6000         # Online RL prompt pool (excluding SFT overlap)
+  seed: 42

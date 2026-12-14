@@ -1,0 +1,26 @@
+# Core local & server utilities
+pyyaml>=6.0
+pillow>=10.0.0
+numpy>=1.26.0
+tqdm>=4.66.0
+pytest>=8.0.0
+ruff>=0.6.0
+
+# Data flywheel dependencies
+datasets>=2.20.0
+pyarrow>=16.0.0
+imagehash>=4.3.1
+opencv-python-headless>=4.10.0
+openai>=1.40.0
+pydantic>=2.7.0
+
+# --- Cloud A100 (CUDA 12.1/12.4, sm_80) training & inference stack ---
+# Install on GPU server via scripts/setup_env.sh:
+# torch>=2.4.0
+# transformers>=4.51.0
+# accelerate>=1.0.0
+# deepspeed>=0.15.0
+# flash-attn>=2.7.0
+# vllm>=0.7.3
+# qwen-vl-utils>=0.0.10
+# wandb>=0.18.0

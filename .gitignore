@@ -1,0 +1,75 @@
+# ==============================================================================
+# 1. Private AI Collaboration & Learning Hub (NEVER push to public GitHub)
+# ==============================================================================
+AGENTS.md
+learning/
+01_VLM_PostTraining_Deep_Research.md
+02_Xiaohongshu_VLM_Project_Proposals.md
+03_Universal_VLM_Project_Proposal_and_Hardware_Guide.md
+
+# ==============================================================================
+# 2. Heavy ML Assets (Live ONLY on rented A100 100GB SSD)
+# ==============================================================================
+data/raw/
+data/processed/
+data/interim/
+data/eval/
+!data/samples/
+!data/samples/**
+
+checkpoints/
+outputs/
+weights/
+models/
+hf_cache/
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.parquet
+*.arrow
+*.tar
+*.tar.gz
+*.zip
+*.h5
+
+# ==============================================================================
+# 3. Experiment Tracking, Logs & Secrets
+# ==============================================================================
+logs/
+wandb/
+swanlab/
+tensorboard/
+runs/
+*.log
+.env
+.env.*
+!.env.example
+secrets.yaml
+api_keys.json
+
+# ==============================================================================
+# 4. Python, IDE & OS Artifacts
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

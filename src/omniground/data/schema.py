@@ -121,7 +121,7 @@ class RawSample:
 
 
 @dataclass
-class CuratedSample(RawSample):
+class CuratedSample(RawSample): # CuratedSample 继承了 RawSample 的所有字段，同时又增加了四个新字段。
     """Post-flywheel sample enriched with Pass@8 difficulty metadata and verified CoT."""
 
     cot_response: str | None = None

@@ -95,7 +95,7 @@ def compute_phash_hex(image_path: str | Path) -> str:
     # 打开图片并统一转换成RGB格式
     with Image.open(image_path) as img:
         rgb_img = img.convert('RGB')
-
+ 
         # 计算8x8的感知哈希
         phash = imagehash.phash(rgb_img, hash_size=8)
 
@@ -114,7 +114,7 @@ def hamming_distance_hex(h1: str, h2: str) -> int:
     if len(h1) != len(h2):
         raise ValueError(f'十六进制字符串长度不一致: {len(h1)} != {len(h2)}')
 
-    h1_int = int(h1, 16)
+    h1_int = int(h1, 16) # 把h1当作十六进制数来解析转换成python整数
     h2_int = int(h2, 16)
 
     xor_value = h1_int ^ h2_int

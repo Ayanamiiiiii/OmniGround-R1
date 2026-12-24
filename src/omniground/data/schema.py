@@ -115,7 +115,7 @@ class RawSample:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        data = asdict(self)
+        data = asdict(self) # 把一个 dataclass 实例递归转换成普通字典 dict，键是字段名，值是对应的字段值
         data["task_type"] = self.task_type.value
         return data
 

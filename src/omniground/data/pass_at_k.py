@@ -64,7 +64,7 @@ def parse_numeric_value(text: str) -> float | None:
     # 查看是不是包含千分位和逗号
     if ',' in text:
         pattern = r'[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?'
-        if not re.fullmatch(pattern, text):
+        if not re.fullmatch(pattern, text): # 必须整串匹配
             return None
         text = text.replace(',', '')
 

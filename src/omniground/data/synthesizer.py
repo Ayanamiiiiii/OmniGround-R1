@@ -74,7 +74,7 @@ def verify_synthesized_cot(
     if not isinstance(response_text, str):
         return (False, '缺少思维链标签', [])
     think_match = re.search( # search 找到匹配内容会返回match对象， 没有找到就返回none
-        r'<think>(.*?)</think>', response_text, flags=flags
+        r'<think>(.*?)</think>', response_text, flags=flags # 正则表达式里面的?目的是改为非贪婪模式 即尽量少匹配
     )
     # 如果没有找到think标签或者标签内部全为空白
     if think_match is None or not think_match.group(1).strip(): # 这两个条件的先后顺序不能调换，若think_match为None，则.group()会报错
